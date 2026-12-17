@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大病历助手 · 下载</title>
+<meta name="description" content="大病历助手：见习、实习写大病历的手机 App。照着模板填、点选正常体征、系统语音输入、按科室整理，写完导出 PDF 或长图。">
+<meta name="theme-color" content="#EFEAE0">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#EFEAE0; --bg-band:#E9E2D5; --paper:#FBF8F1; --paper-2:#F5EFE4;
+    --ink:#24211E; --ink-2:#564F46; --muted:#857C70; --line:#DCD2C1;
+    --teal:#2F6B5F; --teal-d:#245248; --teal-soft:#E1EBE6; --warm:#B8763A; --warm-soft:#F6EBDD;
+    --radius:20px;
+    --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* ---------- 顶部导航 ---------- */
+  .site-header{position:sticky;top:0;z-index:30;background:rgba(239,234,224,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(36,33,30,.08)}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+  .brand img{width:34px;height:34px;border-radius:9px;display:block}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav a.nav-link{font-size:15px;color:var(--ink-2);text-decoration:none}
+  .nav a.nav-link:hover{color:var(--teal)}
+  .nav .btn-mini{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:9px 18px;border-radius:999px;white-space:nowrap}
+  .nav .btn-mini:hover{background:var(--teal-d)}
+
+  /* ---------- 按钮 ---------- */
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px 32px;border-radius:999px;box-shadow:0 12px 26px rgba(47,107,95,.26);transition:transform .18s ease,background .18s ease,box-shadow .18s ease;border:none;cursor:pointer;font-family:inherit}
+  .btn-primary:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 16px 30px rgba(47,107,95,.3)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-primary svg{flex:none}
+
+  /* ---------- 首屏 ---------- */
+  .hero{position:relative;overflow:hidden;padding:62px 0 70px;background:
+    radial-gradient(60% 70% at 88% 4%,rgba(47,107,95,.13),transparent 62%),
+    radial-gradient(50% 60% at 4% 96%,rgba(184,118,58,.10),transparent 60%)}
+  .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink-2);background:rgba(255,255,255,.5);border:1px solid var(--line);padding:5px 13px;border-radius:999px;white-space:nowrap}
+  .chip.chip-teal{background:var(--teal-soft);border-color:transparent;color:var(--teal);font-weight:700}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.4vw,60px);line-height:1.18;margin:0 0 16px;letter-spacing:1px}
+  .hero .lead{font-size:clamp(16px,1.7vw,19px);color:var(--ink-2);margin:0 0 28px;max-width:30em}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+  .btn-ghost{display:inline-flex;align-items:center;gap:6px;color:var(--teal);text-decoration:none;font-weight:700;font-size:15px;padding:12px 6px;border-bottom:2px solid transparent}
+  .btn-ghost:hover{border-bottom-color:var(--teal)}
+  .cta-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+  .hero-phone{display:flex;justify-content:center}
+  .phone{width:min(300px,72vw);background:#282420;padding:10px;border-radius:46px;box-shadow:0 30px 60px rgba(45,38,28,.28),inset 0 0 0 2px rgba(255,255,255,.08);transform:rotate(1.6deg)}
+  .phone img{display:block;width:100%;height:auto;border-radius:37px}
+
+  /* ---------- 通用区块 ---------- */
+  section{padding:68px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:3px;color:var(--teal);margin-bottom:8px}
+  .sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.4vw,36px);margin:0 0 8px;line-height:1.3}
+  .sec-head p{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* ---------- 功能 ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .feat{background:var(--paper);border:1px solid rgba(36,33,30,.06);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:0 2px 0 rgba(36,33,30,.03)}
+  .feat .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:14px;margin-bottom:12px}
+  .feat h3{font-size:18px;margin:0 0 6px;line-height:1.4}
+  .feat p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.75}
+
+  /* ---------- 截图 ---------- */
+  .shots{background:var(--bg-band);border-top:1px solid rgba(36,33,30,.06);border-bottom:1px solid rgba(36,33,30,.06)}
+  .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .gallery figure{margin:0;background:var(--paper);border:1px solid rgba(36,33,30,.07);border-radius:20px;padding:8px 8px 10px;box-shadow:0 10px 24px rgba(45,38,28,.08)}
+  .gallery img{display:block;width:100%;height:auto;border-radius:14px}
+  .gallery figcaption{text-align:center;font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+
+  /* ---------- 安装 ---------- */
+  .install-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{position:relative;padding:0 0 22px 54px;counter-increment:step}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:4px;width:2px;background:var(--line)}
+  .steps strong{display:block;font-size:16.5px;margin-bottom:2px}
+  .steps span{display:block;color:var(--ink-2);font-size:14.5px;line-height:1.75}
+  .side-notes{display:flex;flex-direction:column;gap:14px}
+  .note{border-radius:18px;padding:18px 20px;background:var(--paper);border:1px solid rgba(36,33,30,.06);border-left:4px solid var(--teal)}
+  .note.warm{border-left-color:var(--warm);background:var(--warm-soft)}
+  .note h4{margin:0 0 6px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+  .note p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.75}
+
+  /* ---------- 更新日志 ---------- */
+  .log{background:var(--paper);border:1px solid rgba(36,33,30,.06);border-radius:var(--radius);padding:24px 26px}
+  .log-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+  .log-head b{font-size:17px}
+  .log ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:14.5px;line-height:1.9}
+
+  footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(36,33,30,.07)}
+  footer p{margin:4px 0}
+
+  /* ---------- 提示条 ---------- */
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,8px);max-width:calc(100vw - 40px);background:rgba(38,34,30,.93);color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:900px){
+    .hero{padding:40px 0 52px}
+    .hero .wrap{grid-template-columns:1fr;gap:34px}
+    .hero-phone{order:2}
+    .hero-text{order:1}
+    .install-grid{grid-template-columns:1fr;gap:26px}
+    .gallery{grid-template-columns:repeat(5,190px);overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .gallery figure{scroll-snap-align:start}
+  }
+  @media (max-width:760px){
+    .nav{gap:14px}
+    .nav a.nav-link{display:none}
+  }
+  @media (max-width:600px){
+    section{padding:48px 0}
+    .site-header .wrap{height:58px}
+    .brand{font-size:16px}
+    .brand img{width:30px;height:30px}
+    .nav .btn-mini{padding:8px 14px;font-size:13px}
+    .cta-row{gap:10px 14px}
+    .btn-primary{font-size:17px;padding:15px 26px}
+    .phone{transform:none}
+    .feat{padding:18px 18px 16px}
+    .log{padding:20px 18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="大病历助手图标"><span>大病历助手</span></a>
+    <nav class="nav" aria-label="页面导航">
+      <a class="nav-link" href="#features">功能</a>
+      <a class="nav-link" href="#shots">界面</a>
+      <a class="nav-link" href="#install">安装</a>
+      <a class="btn-mini" href="#" data-dl>下载 APK</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== 首屏 ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="badge-row">
+          <span class="chip chip-teal">v1.8.0 · 正式签名</span>
+          <span class="chip">Android 7.0 及以上</span>
+          <span class="chip">安装包约 161 KB</span>
+        </div>
+        <h1>大病历助手</h1>
+        <p class="lead">见习、实习写大病历用的手机 App。照着医院模板一项项填，点选正常体征，写完直接导出 PDF 或长图。</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#" data-dl>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg>
+            <span>下载 APK</span>
+          </a>
+          <a class="btn-ghost" href="#install">查看安装步骤 →</a>
+        </div>
+        <p class="cta-note">正式签名，后续版本可以直接覆盖安装；病历数据只保存在手机本地。</p>
+      </div>
+      <div class="hero-phone">
+        <div class="phone"><img src="assets/shot-1.jpg" alt="大病历助手填写界面：基本信息" width="780" height="1520"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 功能 ===== -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">功能</span>
+        <h2>写大病历会用到这些</h2>
+        <p>按医院《大病历模板》的顺序拆成卡片，手机上跟着填就行。</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <span class="num">01</span>
+          <h3>照着医院模板填</h3>
+          <p>基本信息、病史、查体、结论四大类，顶部四个标签随时切换，已填多少项一眼能看到。</p>
+        </div>
+        <div class="feat">
+          <span class="num">02</span>
+          <h3>每个卡片自带模板</h3>
+          <p>现病史、个人史、辅助检查等卡片里预填好了模板，直接在模板上改，不用对着空白框发呆。</p>
+        </div>
+        <div class="feat">
+          <span class="num">03</span>
+          <h3>精简记录模式</h3>
+          <p>时间紧的时候切到精简模式，只留 10 个关键板块，查体用一个框记重点。</p>
+        </div>
+        <div class="feat">
+          <span class="num">04</span>
+          <h3>一键填入正常体征</h3>
+          <p>38 项查体先一键填满正常值，异常的再单独改，不用一项一项点。</p>
+        </div>
+        <div class="feat">
+          <span class="num">05</span>
+          <h3>系统语音输入</h3>
+          <p>调用手机自带的语音识别，不方便打字的时候，对着手机说就能填进去。</p>
+        </div>
+        <div class="feat">
+          <span class="num">06</span>
+          <h3>按科室分类整理</h3>
+          <p>科室自己创建，点「⇄ 科室」就能把病历挪进去，顶部标签按科室查看。</p>
+        </div>
+        <div class="feat">
+          <span class="num">07</span>
+          <h3>一键折叠 / 展开</h3>
+          <p>卡片太长时一键全部折叠，找内容更快；内容自动保存在手机上。</p>
+        </div>
+        <div class="feat">
+          <span class="num">08</span>
+          <h3>预览与导出</h3>
+          <p>按医院「大 病 历」排版生成，可导出图片、PDF，也能直接打印。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 界面截图 ===== -->
+  <section id="shots" class="shots">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">界面</span>
+        <h2>手机上的真实界面</h2>
+        <p>下面 5 张都是 App 里直接截的图，示例信息已用 xxx 代替。</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="assets/shot-1.jpg" alt="基本信息填写界面" width="780" height="1520"><figcaption>① 基本信息，点选就能填</figcaption></figure>
+        <figure><img src="assets/shot-2.jpg" alt="现病史模板和语音输入" width="780" height="1520"><figcaption>② 现病史模板 + 语音</figcaption></figure>
+        <figure><img src="assets/shot-3.jpg" alt="查体一键填正常体征" width="780" height="1520"><figcaption>③ 查体一键填正常</figcaption></figure>
+        <figure><img src="assets/shot-4.jpg" alt="预览与导出大病历" width="780" height="1520"><figcaption>④ 预览、导出 PDF / 图片</figcaption></figure>
+        <figure><img src="assets/shot-5.jpg" alt="按科室分类整理病历" width="780" height="1520"><figcaption>⑤ 按科室分类</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 安装步骤 ===== -->
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">安装</span>
+        <h2>安装步骤</h2>
+        <p>安卓手机，装好就能用，不需要注册账号。</p>
+      </div>
+      <div class="install-grid">
+        <ol class="steps">
+          <li><strong>点「下载 APK」</strong><span>浏览器会开始下载安装包，大小约 161 KB。</span></li>
+          <li><strong>如果浏览器提示「文件可能有害」</strong><span>选「仍要下载」或「继续下载」，这是安卓对安装包的常规提醒。</span></li>
+          <li><strong>打开下载好的文件</strong><span>按提示允许「安装未知来源应用」。装完桌面上会出现「病历助手」。</span></li>
+          <li><strong>如果系统提示「未备案 / 未知开发者」</strong><span>选「继续安装」或「仍然安装」即可。</span></li>
+          <li><strong>首次用语音输入时</strong><span>手机会请求麦克风权限，点「允许」。</span></li>
+        </ol>
+        <div class="side-notes">
+          <div class="note warm">
+            <h4>装过 1.7 旧版的同学先看这里</h4>
+            <p>1.7 是临时签名，和 1.8 的正式签名不同，不能直接覆盖。先在旧版里用「备份/导入」导出数据，卸载旧版、装好 1.8，再导入备份就行。以后 1.8 的后续版本可以直接覆盖安装，数据保留。</p>
+          </div>
+          <div class="note">
+            <h4>数据存在哪</h4>
+            <p>所有病历只保存在你自己的手机里，不会上传到服务器。卸载 App 会清空数据，重要内容记得用「备份/导入」导出一份。</p>
+          </div>
+          <div class="note">
+            <h4>说明</h4>
+            <p>本 App 用于学习与日常记录，方便照着模板练习写大病历；正式病历请以医院系统和带教老师要求为准。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 更新日志 ===== -->
+  <section id="changelog" style="padding-top:0">
+    <div class="wrap">
+      <div class="log">
+        <div class="log-head"><b>v1.8.0 更新内容</b><span class="chip chip-teal">当前版本</span></div>
+        <ul>
+          <li>语音输入改成调用安卓系统语音，识别更稳，可以连续说。</li>
+          <li>新增科室分类：科室自己创建，病历可随时移入、移出。</li>
+          <li>换用正式签名证书，和「学习规划台」同一个签名，后续版本可覆盖安装。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>大病历助手 · v1.8.0 · 正式签名版</p>
+    <p>个人学习作品，仅供学习交流使用</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* ============================================================
+     ★ 只改这里：把 Gitee 的 APK 下载链接填进 downloadUrl 的引号里
+       例：downloadUrl: "https://gitee.com/你的用户名/仓库名/releases/download/v1.8.0/病历助手-1.8.0-正式签名.apk"
+       backupUrl 是备用下载链接，没有就留空
+     ============================================================ */
+  const SITE_CONFIG = {
+    downloadUrl: "https://gitee.com/deng-yangmei/trainee-assistant/releases/download/1.8.0/%E7%97%85%E5%8E%86%E5%8A%A9%E6%89%8B-1.8.0-%E6%AD%A3%E5%BC%8F%E7%AD%BE%E5%90%8D.apk",
+    backupUrl: ""
+  };
+
+  (function () {
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    }
+
+    const links = document.querySelectorAll('[data-dl]');
+    if (SITE_CONFIG.downloadUrl) {
+      links.forEach(function (a) {
+        a.setAttribute('href', SITE_CONFIG.downloadUrl);
+        a.setAttribute('download', '');
+        a.setAttribute('rel', 'noopener');
+      });
+    } else {
+      links.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          toast('下载链接还没填好，请稍后再试');
+        });
+      });
+    }
+    if (SITE_CONFIG.backupUrl) {
+      const first = links[0];
+      if (first) {
+        const b = document.createElement('a');
+        b.className = 'btn-ghost';
+        b.href = SITE_CONFIG.backupUrl;
+        b.target = '_blank';
+        b.rel = 'noopener';
+        b.textContent = '备用下载 →';
+        first.parentNode.insertBefore(b, first.nextSibling);
+      }
+    }
+  })();
+</script>
+</body>
+</html>
